@@ -9,7 +9,7 @@ app.get('/health', (req, res) => {
 app.get('/GetJobs', async (req, res) => {
   try {
     const catalystApp = catalyst.initialize(req);
-    const table = catalystApp.datastore().table('195000000042025'); // or your table name
+    const table = catalystApp.datastore().table('180620000000021700'); // or your table name
 
     const nextToken = req.query.nextToken; // optional, for pagination
     const options = { maxRows: 100 };
