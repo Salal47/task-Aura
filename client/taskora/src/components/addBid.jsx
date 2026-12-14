@@ -19,13 +19,6 @@ function BidForm({data_callback}) {
     className='max-w-md mx-auto p-6 bg-white rounded-xl shadow-md border border-gray-200 flex flex-col gap-4'
     onSubmit={handleSubmit}>
       <input
-        name="WorkerName"
-        value={formData.WorkerName}
-        onChange={handleChange}
-        placeholder="Item name"
-        className='w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500'
-      />
-      <input
         name="Bid"
         type="number"
         value={formData.Bid}

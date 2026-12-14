@@ -1,5 +1,6 @@
 {
 	"slate": {
-		"dev_command": "npm run devnpm run dev -- --port $ZC_SLATE_PORT"
+		"dev_command": "npm run devnpm run dev -- --port $ZC_SLATE_PORT",
+		"login_redirect":"https://taskaora-frontend-rvwjxgwd.onslate.com/"
 	}
 }
