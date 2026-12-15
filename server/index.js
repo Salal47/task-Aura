@@ -1,13 +1,11 @@
 require('dotenv').config();
 const express = require('express');
-const cors = require('cors');
 const jobRoutes = require('./src/Routes/jobRoutes.js');
 const bidRoutes = require('./src/Routes/bidsRoutes.js');
 const userRoutes = require('./src/Routes/userRoutes.js');
 
 const app = express();
 
-app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
