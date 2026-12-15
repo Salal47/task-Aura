@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 function BidForm({data_callback}) {
-  const [formData, setFormData] = useState({ WorkerName:'', Bid:0 });
+  const [formData, setFormData] = useState({ Bid:'' });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -10,7 +10,6 @@ function BidForm({data_callback}) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Submitted:', formData);
     data_callback(formData);
   };
 
@@ -21,6 +20,8 @@ function BidForm({data_callback}) {
       <input
         name="Bid"
         type="number"
+        min="1"
+        required
         value={formData.Bid}
         onChange={handleChange}
         placeholder="Bid amount"

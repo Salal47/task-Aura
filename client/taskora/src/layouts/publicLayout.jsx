@@ -6,38 +6,24 @@ import Footer from "../components/footer";
 
 function Public_layout() {
   const [status, setStatus] = useState("loading"); // loading | authed | anon
-  const [user, setUser] = useState(null);
-    console.log("Started!");
-  
   useEffect(() => {
-    window.catalyst?.auth.isUserAuthenticated()
+    if (!window.catalyst?.auth) {
+      setStatus("anon");
+      return undefined;
+    }
+    window.catalyst.auth.isUserAuthenticated()
       .then((d) => {
-        setUser(d);
+        const details = d?.content || d;
         setStatus("authed");
-        console.log("Status : " , status);
-        console.log("Data: " , user, "UseR: " ,d );
-        localStorage.setItem("User_detail" , JSON.stringify(d.content));
+        localStorage.setItem("User_detail", JSON.stringify(details));
       })
       .catch((e) => {
         console.log("Auth check failed:", e);
         setStatus("anon");
       });
-      
-      
-    });
-
-    window.catalyst.auth.generateAuthToken()
-    .then((response) => {
-        const token = response.access_token;
-
-        console.log("TOKEN:", token);
-    })
-    .catch((error) => {
-        console.error("Token error:", error);
-    });
+  }, []);
 
   if (status === "loading") return <div>Loadin--222--g...</div>;
-    console.log("Ended!");
   if (status === "anon") {
     return (
       <div>
