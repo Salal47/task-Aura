@@ -1,0 +1,131 @@
+/* =================================
+   TASKAORA - FORGOT PASSWORD THEME
+   ================================= */
+
+body {
+    background: #0B1120 !important;
+    color: #F8FAFC !important;
+    font-family: Inter, Arial, sans-serif !important;
+}
+
+/* Forgot password container */
+form {
+    background: #111827 !important;
+    padding: 30px !important;
+    border-radius: 20px !important;
+    border: 1px solid #273449 !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Heading */
+h1, h2, h3 {
+    color: #F8FAFC !important;
+    font-weight: 700 !important;
+}
+
+/* Description */
+p {
+    color: #94A3B8 !important;
+    line-height: 1.6 !important;
+}
+
+/* Labels */
+label {
+    display: block !important;
+    color: #E2E8F0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-bottom: 9px !important;
+}
+
+/* Email input */
+input[type="email"],
+input[type="text"] {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: 50px !important;
+    padding: 0 16px !important;
+
+    background: #1E293B !important;
+    color: #FFFFFF !important;
+
+    border: 1px solid #334155 !important;
+    border-radius: 12px !important;
+
+    font-size: 15px !important;
+    outline: none !important;
+
+    transition: all 0.25s ease !important;
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #94A3B8 !important;
+    opacity: 1 !important;
+}
+
+/* Focus */
+input[type="email"]:focus,
+input[type="text"]:focus {
+    border-color: #3B82F6 !important;
+    background: #172554 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Submit button */
+button,
+input[type="submit"] {
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 12px 22px !important;
+
+    background: linear-gradient(135deg, #2563EB, #4F46E5) !important;
+    color: #FFFFFF !important;
+
+    border: none !important;
+    border-radius: 12px !important;
+
+    font-size: 15px !important;
+    font-weight: 700 !important;
+
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+}
+
+/* Button hover */
+button:hover,
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, #1D4ED8, #4338CA) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Links */
+a {
+    color: #60A5FA !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #93C5FD !important;
+    text-decoration: underline !important;
+}
+
+/* Error messages */
+.error,
+.error-message {
+    color: #F87171 !important;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    form {
+        padding: 22px !important;
+        border-radius: 16px !important;
+    }
+
+    input[type="email"],
+    input[type="text"] {
+        height: 46px !important;
+    }
+}

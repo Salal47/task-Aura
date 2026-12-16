@@ -3,6 +3,7 @@ const express = require('express');
 const jobRoutes = require('./src/Routes/jobRoutes.js');
 const bidRoutes = require('./src/Routes/bidsRoutes.js');
 const userRoutes = require('./src/Routes/userRoutes.js');
+const fileRoutes = require('./src/Routes/filesRoutes.js');
 
 const app = express();
 
@@ -12,7 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/health', (req, res) => {
   res.send('Sending Status Back!');
 });
-
+app.use('/files', fileRoutes);
 app.use(jobRoutes);
 app.use(bidRoutes);
 app.use(userRoutes);

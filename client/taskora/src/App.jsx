@@ -9,6 +9,7 @@ import Public_layout from './layouts/publicLayout'
 import Jobs from './pages/jobs'
 import Home from './pages/Home'
 import CreateJob from './pages/CreateJob'
+import Login from './pages/Login'
 function App() {
 
   return (
@@ -20,6 +21,7 @@ function App() {
               <Route path='Jobs' element={<Jobs/>} />
               <Route path='Profiles' element={<Profile/>} />
               <Route path='CreateJob' element={<CreateJob/>} />
+              <Route path='LogIn' element={<Login/>} />
           </Route>
         </Routes>
       </BrowserRouter>

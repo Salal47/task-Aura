@@ -7,8 +7,8 @@ function NavBar(){
             <div className="routes flex flex-row gap-10">
                 <Link to="/" className="Button " >Home</Link>
                 <Link to="/Jobs" className="" >Jobs</Link>
-                <Link to="/Profiles" className="" >Profile</Link>
                 <Link to="/CreateJob" className="" >Create Jobs</Link>
+                <Link to="/LogIn" className="" >LogIn</Link>
             </div>
         </nav>
 

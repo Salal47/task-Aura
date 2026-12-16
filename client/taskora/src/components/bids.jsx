@@ -12,14 +12,14 @@ function Bids({ bider, jobId }) {
       const token = await GetToken();
       const response = await fetch(getApiUrl(`UpdateBIDStatus/${bider.ROWID}`), {
         method: "PUT",
-        headers: { "Content-Type": "application/json", Authorization: `Zoho-oauthtoken ${token}` },
+        headers: { "Content-Type": "application/json", Authorization: `${token}` },
         body: JSON.stringify({ Status: "Accepted" }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Could not accept bid.');
       const closeResponse = await fetch(getApiUrl(`UpdateJobStatus/${jobId}`), {
         method: "PUT",
-        headers: { "Content-Type": "application/json", Authorization: `Zoho-oauthtoken ${token}` },
+        headers: { "Content-Type": "application/json", Authorization: `${token}` },
         body: JSON.stringify({ Job_Status: "Closed" }),
       });
       const closeResult = await closeResponse.json();

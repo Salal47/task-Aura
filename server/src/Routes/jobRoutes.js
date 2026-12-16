@@ -8,7 +8,9 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 25 * 1024 * 1024, files: 5 },
   fileFilter: (req, file, done) => {
-    const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/mp4', 'video/webm', 'application/pdf'];
+    const allowed = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'video/mp4', 'video/webm', 'application/pdf' ,  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/vnd.ms-powerpoint'];
+    console.log("type : " ,file.mimetype);
     if (!allowed.includes(file.mimetype)) return done(new Error('Only images, MP4/WebM videos, and PDF files are allowed.'));
     done(null, true);
   },
@@ -38,15 +40,23 @@ router.get('/GetJobs', async (req, res) => {
   }
 });
 
-
+// "2026-12-09T02:03" -> "2026-12-09 02:03:00"
+const toCatalystDateTime = (v) => {
+  if (!v) return null;
+  const s = String(v).trim().replace('T', ' ');
+  return s.length === 16 ? `${s}:00` : s;
+};
 
 router.post('/CreateJob', upload.array('resources', 5), async (req, res) => {
   try {
-    
     const catalystApp = catalyst.initialize(req);
+    console.log('origin:', req.headers.origin);
+    console.log('auth header:', req.headers.authorization ? req.headers.authorization.slice(0, 15) + '…' : 'MISSING');
+    console.log('cookie present:', !!req.headers.cookie);
     const userManagement = catalystApp.userManagement();
     const currentUser = await userManagement.getCurrentUser();
     console.log("User : " , currentUser);
+
     if (!currentUser || currentUser.role_details?.role_name === "Worker") {
        return res.status(403).json({ error: "Only customers can create jobs." });
     }
@@ -73,9 +83,16 @@ router.post('/CreateJob', upload.array('resources', 5), async (req, res) => {
       Description: req.body.Description || "",
       Location: req.body.Location || "",
       Budget: Number(req.body.Budget) || 0,
-      Job_Status: 'Open',
-      Resources: JSON.stringify(resources),
+      Status: 'open',
+      resources: JSON.stringify(resources),
+      StartTime:toCatalystDateTime(req.body.StartTime),
+      Skill:req.body.Skill || "",
+      Duration_Hours:req.body.Duration_Hours || 0
     };
+
+    for (const [k, v] of Object.entries(jobData)) {
+      console.log(k, typeof v, String(v).length);
+    }
 
     const result = await table.insertRow(jobData);
 
@@ -112,7 +129,7 @@ router.put('/UpdateJobStatus/:id', async (req, res) => {
 
     const jobData = {
       ROWID: jobId,
-      Job_Status: status
+      Status: status
     };
 
     const result = await table.updateRow(jobData);
